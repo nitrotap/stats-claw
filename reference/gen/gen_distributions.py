@@ -196,6 +196,20 @@ def gen_beta():
     )
 
 
+def gen_pareto():
+    alpha, x_m = 3.0, 1.5
+    d = stats.pareto(b=alpha, scale=x_m)
+    # Support is [x_m, inf); span the body and a stretch of the right tail.
+    xs = np.linspace(x_m, 10.0 * x_m, 41)
+    _continuous(
+        "dist_pareto",
+        d,
+        {"shape_parameter": alpha, "scale_parameter": x_m},
+        xs,
+        library="scipy.stats.pareto",
+    )
+
+
 def gen_chi_squared():
     df = 5
     d = stats.chi2(df)
@@ -272,6 +286,7 @@ def main():
     gen_lognormal()
     gen_gamma()
     gen_beta()
+    gen_pareto()
     gen_chi_squared()
     gen_students_t()
     gen_f()

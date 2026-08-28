@@ -4,7 +4,7 @@
 use super::{check_continuous_grid, check_moments, check_round_trip, check_sampling_ks};
 use stats_claw::distributions::{
     BetaDistribution, ExponentialDistribution, GammaDistribution, LogNormalDistribution,
-    WeibullDistribution,
+    ParetoDistribution, WeibullDistribution,
 };
 
 const PS: &[f64] = &[1e-6, 0.01, 0.1, 0.25, 0.5, 0.75, 0.9, 0.99, 1.0 - 1e-6];
@@ -146,4 +146,32 @@ fn beta_moments_match() -> Result<(), super::HarnessError> {
 #[test]
 fn beta_sampling_reproducible_and_fits_cdf() {
     check_sampling_ks(&beta(), 23);
+}
+
+fn pareto() -> ParetoDistribution {
+    ParetoDistribution {
+        shape_parameter: 3.0,
+        scale_parameter: 1.5,
+        ..Default::default()
+    }
+}
+
+#[test]
+fn pareto_pdf_cdf_ppf_match_scipy() -> Result<(), super::HarnessError> {
+    check_continuous_grid("dist_pareto", &pareto())
+}
+
+#[test]
+fn pareto_cdf_quantile_round_trips() {
+    check_round_trip(&pareto(), PS);
+}
+
+#[test]
+fn pareto_moments_match() -> Result<(), super::HarnessError> {
+    check_moments("dist_pareto", &pareto())
+}
+
+#[test]
+fn pareto_sampling_reproducible_and_fits_cdf() {
+    check_sampling_ks(&pareto(), 29)
 }
