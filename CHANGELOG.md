@@ -5,6 +5,15 @@ All notable changes to this crate are documented here. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Pre-`1.0`, minor versions may
 contain breaking changes.
 
+## [Unreleased]
+
+### Added
+- **Pareto (Type I) distribution.** `ParetoDistribution` (in `distributions::positive`) implements
+  `Pdf`, `Cdf`, `Quantile`, `Moments`, and `Sample`, with scipy-validated golden fixtures
+  (`dist_pareto.json`) and full equivalence, moment-convergence, tail-stress, and parameter-sweep
+  coverage. The mean is defined for `α > 1` and the variance for `α > 2`, reported as `None`
+  (matching scipy's NaN) otherwise.
+
 ## [0.2.1] — 2026-08-02
 
 A release-engineering fix. The library's public API, numerics, and behaviour are identical

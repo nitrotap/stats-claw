@@ -16,7 +16,7 @@ use super::check_param_sweep;
 use stats_claw::distributions::{
     BetaDistribution, CauchyDistribution, ChiSquaredDistribution, ExponentialDistribution,
     FDistribution, GammaDistribution, LaplaceDistribution, LogNormalDistribution,
-    NormalDistribution, TDistribution, UniformDistribution, WeibullDistribution,
+    NormalDistribution, ParetoDistribution, TDistribution, UniformDistribution, WeibullDistribution,
 };
 
 /// Shared interior probability grid used for round-trip checks across all sweeps.
@@ -454,5 +454,46 @@ fn f_param_sweep() {
         ),
     ];
     let xs = &[0.0, 0.01, 0.1, 0.5, 1.0, 3.0, 10.0, 50.0];
+    check_param_sweep(cases, xs, SWEEP_PS);
+}
+
+#[test]
+fn pareto_param_sweep() {
+    let cases: &[(ParetoDistribution, &str)] = &[
+        (
+            ParetoDistribution {
+                shape_parameter: 0.5,
+                scale_parameter: 1.0,
+                ..Default::default()
+            },
+            "alpha0.5",
+        ),
+        (
+            ParetoDistribution {
+                shape_parameter: 1.0,
+                scale_parameter: 1.0,
+                ..Default::default()
+            },
+            "alpha1",
+        ),
+        (
+            ParetoDistribution {
+                shape_parameter: 2.0,
+                scale_parameter: 1.0,
+                ..Default::default()
+            },
+            "alpha2",
+        ),
+        (
+            ParetoDistribution {
+                shape_parameter: 3.0,
+                scale_parameter: 2.0,
+                ..Default::default()
+            },
+            "alpha3-xm2",
+        ),
+    ];
+    // Support starts at `scale_parameter`; below it pdf=0 and cdf=0 (both valid).
+    let xs = &[0.5, 1.0, 2.0, 5.0, 20.0, 100.0, 500.0];
     check_param_sweep(cases, xs, SWEEP_PS);
 }

@@ -75,8 +75,8 @@ assert_eq!(z.variance(), Some(1.0));
 ## What's in the box
 
 **Distributions** — `pdf`/`pmf`, `cdf`, `quantile`, `moments`, log-space `cdf`/`sf`, and
-seeded sampling for 14 families: normal, uniform, Cauchy, Laplace, exponential, gamma, beta,
-Weibull, log-normal, chi-squared, Student's t, F, binomial, and Poisson.
+seeded sampling for 15 families: normal, uniform, Cauchy, Laplace, exponential, gamma, beta,
+Weibull, log-normal, Pareto, chi-squared, Student's t, F, binomial, and Poisson.
 
 **Hypothesis tests** — parametric (one-sample / independent / paired / Welch t-tests, ANOVA,
 variance), non-parametric (Mann–Whitney, Wilcoxon, Kruskal–Wallis, Friedman), categorical

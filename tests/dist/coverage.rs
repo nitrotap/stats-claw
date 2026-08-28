@@ -18,7 +18,7 @@ use super::{check_moment_convergence, check_pmf_tail_stress, check_tail_stress};
 use stats_claw::distributions::{
     BetaDistribution, BinomialDistribution, CauchyDistribution, ChiSquaredDistribution,
     ExponentialDistribution, FDistribution, GammaDistribution, LaplaceDistribution,
-    LogNormalDistribution, NormalDistribution, PoissonDistribution, TDistribution,
+    LogNormalDistribution, NormalDistribution, ParetoDistribution, PoissonDistribution, TDistribution,
     UniformDistribution, WeibullDistribution,
 };
 
@@ -242,6 +242,24 @@ fn poisson_moment_convergence() {
     );
 }
 
+#[test]
+fn pareto_moment_convergence() {
+    // Pareto(α=3, x_m=1.5): mean=2.25, var=1.6875. Finite moments; heavy right tail
+    // earns a slightly looser variance tolerance than the light-tailed families.
+    check_moment_convergence(
+        &ParetoDistribution {
+            shape_parameter: 3.0,
+            scale_parameter: 1.5,
+            ..Default::default()
+        },
+        47,
+        0.08,
+        0.03,
+        0.25,
+        0.10,
+    );
+}
+
 /// Cauchy has no finite moments; `check_moment_convergence` short-circuits via
 /// the `None` guard and performs no assertion — this test documents the skip.
 #[test]
@@ -409,6 +427,18 @@ fn f_tail_stress() {
         &FDistribution {
             numerator_df: 6,
             denominator_df: 12,
+            ..Default::default()
+        },
+        POSITIVE_GRID,
+    );
+}
+
+#[test]
+fn pareto_tail_stress() {
+    check_tail_stress(
+        &ParetoDistribution {
+            shape_parameter: 3.0,
+            scale_parameter: 1.5,
             ..Default::default()
         },
         POSITIVE_GRID,

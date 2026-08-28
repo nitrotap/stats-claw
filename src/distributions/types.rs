@@ -190,3 +190,16 @@ pub struct WeibullDistribution {
     /// Free-text description.
     pub description: String,
 }
+
+/// Pareto (Type I) power-law distribution on `[scale_parameter, ∞)`.
+#[derive(Debug, Clone, Default)]
+pub struct ParetoDistribution {
+    /// Shape parameter `α > 0`; controls the tail index.
+    pub shape_parameter: f64,
+    /// Scale (minimum) parameter `x_m > 0`; the lower bound of the support.
+    pub scale_parameter: f64,
+    /// Unique name identifying a distribution.
+    pub distribution_name: String,
+    /// Free-text description.
+    pub description: String,
+}

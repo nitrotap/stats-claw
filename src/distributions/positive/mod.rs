@@ -6,4 +6,5 @@ pub mod beta;
 pub mod exponential;
 pub mod gamma;
 pub mod lognormal;
+pub mod pareto;
 pub mod weibull;
